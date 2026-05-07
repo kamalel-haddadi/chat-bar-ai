@@ -1,0 +1,36 @@
+#chat-widget-root {
+  --font-inter: 'Inter';
+}
+
+:host {
+  all: initial;
+  font-family: 'Inter', sans-serif;
+}
+
+.chatbar-textarea::placeholder {
+  color: #7d89b0;
+}
+.chatbar-textarea:focus {
+  box-shadow: none;
+  outline: none;
+}
+.chatbar-textarea::-webkit-scrollbar {
+  width: 4px;
+}
+.chatbar-textarea::-webkit-scrollbar-thumb {
+  background: #c5c9d6;
+  border-radius: 4px;
+}
+.chatbar-textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

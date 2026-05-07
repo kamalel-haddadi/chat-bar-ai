@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Widget — Integration Test</title>
+  <style>
+    /*
+      Intentionally aggressive host-page styles to verify
+      the widget's Shadow DOM isolation works both ways.
+    */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f0f4f8;
+      color: #1a202c;
+      line-height: 1.8;
+      padding: 40px 24px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: #2d3748;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 32px;
+      margin-bottom: 8px;
+      color: #4a5568;
+    }
+    p {
+      max-width: 640px;
+      margin-bottom: 16px;
+    }
+    button {
+      all: unset;
+      display: inline-block;
+      padding: 10px 20px;
+      background: #e53e3e;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+    button:hover {
+      background: #c53030;
+    }
+    textarea {
+      font-family: "Courier New", monospace;
+      font-size: 18px;
+      color: green;
+      border: 3px dashed orange;
+      padding: 12px;
+      width: 100%;
+      max-width: 500px;
+      margin-top: 8px;
+    }
+    input {
+      font-size: 20px;
+      border: 2px solid purple;
+      padding: 8px;
+      margin-top: 8px;
+    }
+    a {
+      color: #e53e3e;
+      text-decoration: underline;
+    }
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+      max-width: 640px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Chat Widget Integration Test</h1>
+  <p>
+    This page has intentionally aggressive styles (serif fonts, colored borders,
+    custom textarea/input/button resets) to verify the widget's Shadow DOM
+    isolation. None of these styles should leak into the chat widget, and the
+    widget's styles should not affect this page.
+  </p>
+
+  <div class="card">
+    <h2>Host Page Controls</h2>
+    <p>These native elements should keep their host-page styling:</p>
+    <textarea rows="3" placeholder="Host textarea — should be green Courier with orange dashed border"></textarea>
+    <br />
+    <input type="text" placeholder="Host input — purple border" />
+    <br />
+    <button>Host Button (red)</button>
+  </div>
+
+  <div class="card">
+    <h2>Style Leak Checklist</h2>
+    <ul style="padding-left: 20px; line-height: 2;">
+      <li>Widget textarea should use Inter font, not Courier/Georgia</li>
+      <li>Widget textarea placeholder should be #7d89b0, not green</li>
+      <li>Widget border should be light gray, not orange/purple</li>
+      <li>Widget send button should be an SVG icon, not a red rectangle</li>
+      <li>Host page fonts/colors should remain unchanged</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Functional Checklist</h2>
+    <ul style="padding-left: 20px; line-height: 2;">
+      <li>Type a message and press Enter — chat should open</li>
+      <li>Bot replies after ~1.8s with a demo response</li>
+      <li>Click backdrop to close the conversation panel</li>
+      <li>Focus the input after a conversation — panel re-opens</li>
+      <li>Click the &times; button to dismiss the widget bar</li>
+    </ul>
+  </div>
+
+  <!-- Load the widget bundle (no API key needed — calls go through the Supabase Edge Function) -->
+  <script src="../public/chat-widget.js"></script>
+
+</body>
+</html>
